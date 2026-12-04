@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>أيمن أبوزيد | ALAMBRATOR | Software Developer & Cybersecurity</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4b7a'/%3E%3Cpath d='M18 46 32 18l14 28' stroke='%23fbfaf6' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 38h16' stroke='%23fbfaf6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
     <meta name="description" content="أيمن أبوزيد (ALAMBRATOR) - مطور برمجيات ومتخصص في الأمن السيبراني من برج العرب، الإسكندرية.">
     <meta name="keywords" content="أيمن أبوزيد, الإمبراطور, ALAMBRATOR, مطور برمجيات, أمن سيبراني, Java, Python, JavaScript, Android">
     <meta name="author" content="أيمن أبوزيد">
@@ -1427,6 +1428,14 @@ body.reduce-motion .tm-cmd .tw{animation:none;clip-path:none}
 .pl-fig:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 @media (max-width:980px){.pl-fig{display:none}}
 
+/* ---- chosen font wins over every theme default (per-theme font memory) ---- */
+body[data-font="plex"]{--fb:'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif;--fd:'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif}
+body[data-font="readex"]{--fb:'Readex Pro',sans-serif;--fd:'Readex Pro',sans-serif}
+body[data-font="naskh"]{--fb:Newsreader,'Noto Naskh Arabic',serif;--fd:Amiri,serif}
+body[data-font="kufi"]{--fb:Outfit,'Noto Kufi Arabic',sans-serif;--fd:'Reem Kufi',sans-serif}
+body[data-font="ruqaa"]{--fb:'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif;--fd:'Aref Ruqaa',serif}
+body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-serif}
+.sp-note{font-size:11px;font-weight:400;color:var(--sb-mut);margin-inline-start:6px}
 </style>
 </head>
 <body>
@@ -1607,15 +1616,6 @@ body.reduce-motion .tm-cmd .tw{animation:none;clip-path:none}
             </div>
         </div>
     </section>
-
-    <!-- Wave -->
-    <div class="wave-container">
-        <svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
-            <path class="wave-path" d="M0,80 C300,140 600,30 900,80 C1100,110 1200,80 1200,80 L1200,150 L0,150 Z"></path>
-            <path class="wave-path" d="M0,110 C300,50 600,140 900,110 C1100,90 1200,110 1200,110 L1200,150 L0,150 Z"></path>
-            <path class="wave-path" d="M0,130 C300,90 600,150 900,120 C1100,105 1200,130 1200,130 L1200,150 L0,150 Z"></path>
-        </svg>
-    </div>
 
     <div class="footer" id="footer">
         <span class="typing-text" id="typingText"></span>
@@ -2370,10 +2370,10 @@ var G='https://alambrator100k.github.io/';
 var PROJ={
  classic:[
   ['مكتبة المشاريع','كل أعمالي في مكان واحد، قابلة للبحث.',G+'My-projects/'],
-  ['الخدمات','إصلاح الهواتف والحماية وتصميم المواقع، مع نموذج طلب خدمة.',G+'Services/'],
-  ['متجر الإمبراطور','واجهة متجر هواتف.',G+'a-store-/'],
-  ['قارئ PDF','قراءة ملفات PDF داخل المتصفح.',G+'reader-pdf-pro/'],
-  ['خريطة ذهنية','أداة لرسم الأفكار وترتيبها.',G+'mind-map/'],
+  ['مصمم السيرة v2','تصميم سيرة ذاتية جاهزة للطباعة.',G+'cv1/'],
+  ['قارئ PDF برو','قراءة ملفات PDF داخل المتصفح.',G+'reader-pdf-pro/'],
+  ['MindMapper Pro','خرائط ذهنية احترافية من المتصفح.',G+'mind-map/'],
+  ['مولّد QR','أنشئ أكواد QR لروابطك وبياناتك.',G+'QR/'],
   ['موقع السيرة الثاني','نسخة ثانية من موقعي الشخصي بتصميم مختلف.',G+'Ayman-Abu-Zeid-2/']],
  bench:[
   ['S-01','تجربة محاكاة الهكر','محاكاة تعليمية لفهم كيف تعمل الهجمات، بنسخة ثالثة.',G+'hak_v3/','محاكاة'],
@@ -2381,14 +2381,14 @@ var PROJ={
   ['S-03','نظام تتبع المعلومات','جمع المعلومات المتاحة عن هدف وعرضها في صفحة واحدة.',G+'Track-information/','استطلاع'],
   ['S-04','جمع معلومات الصور','قراءة بيانات الصورة وما تحمله من معلومات.',G+'Collect-image-information-1/','تحليل'],
   ['S-05','web2app studio','يحوّل أي موقع إلى تطبيق PWA ومشروع أندرويد كامل، داخل المتصفح.',G+'web2app-studio/','أداة'],
-  ['S-06','web2app APK builder','مصنع APK يبني تطبيق أندرويد حقيقيًا من رابط موقع عبر GitHub Actions.','https://github.com/Alambrator100k/web2app-apk-builder','أداة']],
+  ['S-06','فاحص المواقع','فحص المواقع وتحليلها لأغراض تعليمية.',G+'to-examine-WEB/','فحص']],
  editorial:[
-  ['IT Study Hub','مذاكرة تكنولوجيا المعلومات في مكان واحد.',G+'IT/','تعليم'],
-  ['English Grammar Lab','تعلّم قواعد الإنجليزية من الصفر.',G+'En-technology1/','تعليم'],
-  ['ALAMBRATOR Math Academy','رياضيات تفاعلية.',G+'-MATH-MASTER/','تعليم'],
-  ['منصة برج العرب التكنولوجية','سبع مواد دراسية في منصة واحدة.',G+'For-technology-/','منصة'],
-  ['موسوعة هندسة الإنتاج','عمليات التصنيع وهندسة الإنتاج.',G+'Workshops/','مرجع'],
-  ['كشكولي','نظام لإدارة محل ملابس يعمل كتطبيق PWA.',G+'Mohammed-Fare/','تطبيق']],
+  ['الذكاء الاصطناعي','موقع تعليمي عن مميزات الذكاء الاصطناعي ومخاطره.',G+'ai/','تعليم'],
+  ['English4Dev','تعلّم الإنجليزية للمبرمجين.',G+'English4Dev/','تعليم'],
+  ['الأسئلة الدينية','لعبة أسئلة دينية للأصدقاء والعائلة.',G+'Religious-question-game/','لعبة'],
+  ['ضد التدخين','موقع توعية بأضرار التدخين.',G+'NFC/','توعية'],
+  ['نفس برو','موقع توعية، نسخة برو.',G+'same/','توعية'],
+  ['محرر HTML المتطور','محرر كود HTML متكامل من المتصفح.',G+'html/','أداة']],
  zakhrafa:[
   ['لعبة الأسئلة الدينية','مسابقة دينية تُلعب مع الأصدقاء والعائلة.',G+'Religious-question-game/'],
   ['PDF Maker Pro','صنع ملفات PDF بالعربية من المتصفح.',G+'pdf-new/'],
@@ -2417,7 +2417,7 @@ function ic(c){return '<i class="'+c+'" aria-hidden="true"></i>'}
 /* ---------- render themes ---------- */
 function projRows(){return ''}
 function renderBench(){
- var rows=PROJ.bench.map(function(p){return '<a class="bn-row" data-rv href="'+p[3]+'" target="_blank" rel="noopener"><span class="id">'+p[0]+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="kind">'+p[4]+'</span></a>'}).join('');
+ var rows=PROJ.bench.map(function(p){return '<a class="bn-row" data-rv href="'+p[3]+'" target="_blank" rel="noopener"><span class="id">'+p[0]+'</span><h3>'+p[1]+'</h3><p>'+p[2]+'</p><span class="kind">'+p[4]+'</span></a>'}).join('');
  var gr=P.groups.map(function(g,gi){return '<div class="bn-panel" data-rv style="--d:'+gi*.06+'s"><h3>'+g[0]+'</h3><p>'+g[1].length+' محاور</p>'+g[1].map(function(i){return '<button type="button" data-open="'+i[0]+'">'+i[1]+' '+ic('fas fa-chevron-left')+'</button>'}).join('')+'</div>'}).join('');
  return '<div class="bn-shell">'+'<aside class="bn-side"><div class="bn-brand">'+P.alias+'<small>ayman.abuzeid</small></div><nav class="bn-nav" aria-label="الأقسام"><a href="#b-home">البداية<span>00</span></a><a href="#b-samples">المشاريع<span>01</span></a><a href="#b-fields">المجالات<span>02</span></a><a href="#b-about">عني<span>03</span></a><a href="#b-contact">تواصل<span>04</span></a></nav><div class="bn-key"><button type="button" id="palOpen">'+ic('fas fa-terminal')+'<span>الأوامر</span><kbd>/</kbd></button></div></aside>'+'<main class="bn-main">'+
  '<section class="bn-hero" id="b-home"><div><h1 class="bn-h1"><span>'+P.first+'</span><span>'+P.last+'</span></h1><p class="bn-lede">'+P.line+'</p><div class="bn-act"><a class="btn-p" href="#b-samples">سجل المشاريع '+ic('fas fa-arrow-down')+'</a><a class="btn-s" href="#b-contact">تواصل</a></div></div>'+
@@ -2472,12 +2472,12 @@ PROJ.plan=[
  ['تجربة محاكاة الهكر','محاكاة تعليمية لفهم كيف تعمل الهجمات، بنسخة ثالثة.',G+'hak_v3/','محاكاة'],
  ['PDF Maker Pro','صنع ملفات PDF بالعربية من المتصفح.',G+'pdf-new/','أداة']];
 PROJ.cinema=[
- ['متجر الإمبراطور','واجهة متجر هواتف بتجربة شراء كاملة.',G+'a-store-/','متجر'],
- ['الخدمات','إصلاح الهواتف والحماية وتصميم المواقع، مع نموذج طلب خدمة.',G+'Services/','خدمة'],
- ['كشكولي','نظام لإدارة محل ملابس يعمل كتطبيق PWA.',G+'Mohammed-Fare/','نظام'],
+ ['نظام الإمبراطور','محاكاة نظام تحكم عن بعد، عرض تعليمي.',G+'RAT-AS/','نظام'],
+ ['Web2App Studio','يحوّل أي موقع إلى تطبيق PWA ومشروع أندرويد كامل.',G+'web2app-studio/','أداة'],
  ['مصمم السيرة الذاتية','تصميم سيرة ذاتية جاهزة للطباعة.',G+'cv1/','أداة'],
  ['رسم وفلتر بالكاميرا','رسم وفلاتر على صورة كاميرا الويب.',G+'hand-filter-3/','تجربة'],
- ['صورة إلى ASCII','تحويل الصور إلى رموز نصية.',G+'Image-ascii-3/','تجربة']];
+ ['صورة إلى ASCII','تحويل الصور إلى رموز نصية.',G+'Image-ascii-3/','تجربة'],
+ ['اختبار قوة الجهاز','قياس أداء الجهاز تحت ضغط متدرج.',G+'System-stress-V3/','اختبار']];
 
 function renderPoster(){
  var cards=PROJ.poster.map(function(p,i){return '<a class="po-card" data-rv style="--d:'+(i%3)*.06+'s" href="'+p[2]+'" target="_blank" rel="noopener"><span class="no">'+nf(i+1,'ar-EG')+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="go">'+p[3]+' '+ic('fas fa-arrow-left')+'</span></a>'}).join('');
@@ -2644,6 +2644,7 @@ var theme='classic',curtainBusy=false;
 function applyTheme(t){
  theme=t;B.dataset.theme=t;ls('alb-theme',t);
  (THEMEFONT[t]||[]).forEach(loadFont);
+ setFontDom(fontFor(t));
  setBg(t==='bench'?'hex':t==='editorial'?'contour':null);
  D.querySelectorAll('.sp-t').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});
  var swr=D.getElementById('spSitesWrap');if(swr)swr.hidden=(t!=='classic');
@@ -2657,17 +2658,26 @@ function switchTheme(t,instant){
  curtainBusy=true;curtain.className='on k-'+t+' in';
  setTimeout(function(){applyTheme(t);scrollTo(0,0);curtain.className='on k-'+t+' out';setTimeout(function(){curtain.className='';curtainBusy=false},640)},560);
 }
-function applyFont(f){
- if(f==='auto'||!f){B.removeAttribute('data-font')}else{B.dataset.font=f;loadFont(f);(f==='kufi'||f==='naskh'||f==='ruqaa')&&loadFont('plex')}
- ls('alb-font',f||'auto');
- D.querySelectorAll('.sp-f').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===(f||'auto'))});
+var FONTKEY='alb-fonts';
+function fontMap(){var m=null;try{m=JSON.parse(ls(FONTKEY)||'{}')}catch(e){m=null}return (m&&typeof m==='object')?m:{}}
+function saveFontFor(t,f){var m=fontMap();m[t]=f;ls(FONTKEY,JSON.stringify(m))}
+function fontFor(t){var f=fontMap()[t];return (f&&FONTS.some(function(x){return x[0]===f}))?f:'auto'}
+function setFontDom(f){
+ f=f||'auto';
+ if(f==='auto'){B.removeAttribute('data-font')}else{B.dataset.font=f;loadFont(f);(f==='kufi'||f==='naskh'||f==='ruqaa')&&loadFont('plex')}
+ D.querySelectorAll('.sp-f').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+}
+function applyFont(f,save){
+ f=(f&&FONTS.some(function(x){return x[0]===f}))?f:'auto';
+ setFontDom(f);
+ if(save)saveFontFor(theme,f);
 }
 // settings UI
 var sb=D.createElement('button');sb.id='setBtn';sb.type='button';sb.setAttribute('aria-label','الإعدادات');sb.setAttribute('aria-expanded','false');sb.innerHTML='<i class="fas fa-sliders" aria-hidden="true"></i>';
 var sp=D.createElement('div');sp.id='setPanel';sp.setAttribute('role','dialog');sp.setAttribute('aria-label','الإعدادات');
 sp.innerHTML='<div class="sp-head"><b>الإعدادات</b><button class="sp-x" type="button" aria-label="إغلاق"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>'+
  '<h3>الثيم</h3><div class="sp-themes">'+THEMES.map(function(t){return '<button type="button" class="sp-t" data-t="'+t[0]+'" aria-pressed="false"><i class="sw '+t[3]+'"></i><span>'+t[1]+'<small>'+t[2]+'</small></span></button>'}).join('')+'</div>'+
- '<h3>الخط</h3><div class="sp-fonts">'+FONTS.map(function(f){return '<button type="button" class="sp-f'+(f[0]==='auto'?' auto':'')+'" data-f="'+f[0]+'" aria-pressed="false"><b'+(f[3]?' style="font-family:'+f[3]+',serif"':'')+'>أيمن أبوزيد</b><small>'+f[1]+(f[2]?'، '+f[2]:'')+'</small></button>'}).join('')+'</div>'+
+ '<h3>الخط<span class="sp-note">يُحفظ لكل ثيم</span></h3><div class="sp-fonts">'+FONTS.map(function(f){return '<button type="button" class="sp-f'+(f[0]==='auto'?' auto':'')+'" data-f="'+f[0]+'" aria-pressed="false"><b'+(f[3]?' style="font-family:'+f[3]+',serif"':'')+'>أيمن أبوزيد</b><small>'+f[1]+(f[2]?'، '+f[2]:'')+'</small></button>'}).join('')+'</div>'+
  '<div class="sp-sites-wrap" id="spSitesWrap"><h3>مواقعي الأخرى</h3><div class="sp-sites">'+SITES.map(function(s){return '<a href="'+s[2]+'" data-site>'+s[0]+'<small>'+s[1].replace('alambrator100k.github.io/','')+'</small></a>'}).join('')+'</div></div>'+
  '<div class="sp-row"><span>تقليل الحركة</span><button type="button" class="sp-sw" id="spRm" role="switch" aria-label="تقليل الحركة" aria-pressed="false"></button></div>';
 B.appendChild(sb);B.appendChild(sp);
@@ -2679,8 +2689,8 @@ sp.querySelector('.sp-x').addEventListener('click',function(){togglePanel(false)
 D.addEventListener('keydown',function(e){if(e.key==='Escape'){if(sp.classList.contains('open')){togglePanel(false);sb.focus()}closePal()}});
 D.addEventListener('click',function(e){if(sp.classList.contains('open')&&!sp.contains(e.target)&&!sb.contains(e.target))togglePanel(false)});
 sp.addEventListener('click',function(e){
- var t=e.target.closest('.sp-t');if(t){switchTheme(t.dataset.t);return}
- var f=e.target.closest('.sp-f');if(f){applyFont(f.dataset.f);return}
+ var t=e.target.closest('.sp-t');if(t){togglePanel(false);switchTheme(t.dataset.t);return}
+ var f=e.target.closest('.sp-f');if(f){applyFont(f.dataset.f,true);togglePanel(false);return}
  var a=e.target.closest('[data-site]');if(a){e.preventDefault();var h=a.href;if(mqReduce.matches||B.classList.contains('reduce-motion')){location.href=h;return}curtain.className='on k-'+theme+' in';setTimeout(function(){location.href=h},520)}
 });
 D.getElementById('spRm').addEventListener('click',function(){var on=!B.classList.contains('reduce-motion');B.classList.toggle('reduce-motion',on);this.setAttribute('aria-pressed',on);ls('alb-rm',on?'1':'0');kick()});
@@ -2720,9 +2730,11 @@ if(new URLSearchParams(location.search).get('panel')==='1')togglePanel(true);
 var q=new URLSearchParams(location.search).get('theme');
 var init=q&&THEMES.some(function(t){return t[0]===q})?q:(ls('alb-theme')||'classic');
 if(!THEMES.some(function(t){return t[0]===init}))init='classic';
-var fq=new URLSearchParams(location.search).get('font');var f0=fq||ls('alb-font')||'auto';
-applyFont(FONTS.some(function(f){return f[0]===f0})?f0:'auto');
+var fq=new URLSearchParams(location.search).get('font');
+var legacyF=ls('alb-font'),fm0=fontMap();
+if(legacyF&&legacyF!=='auto'&&!fm0[init]&&FONTS.some(function(f){return f[0]===legacyF}))saveFontFor(init,legacyF);
 B.dataset.theme='classic';theme='__';applyTheme(init);
+if(fq&&FONTS.some(function(f){return f[0]===fq}))applyFont(fq,true);
 D.querySelectorAll('.sp-t').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===init)});
 // drop the hash-based anchors default smooth
 D.documentElement.style.scrollBehavior=(mqReduce.matches||B.classList.contains('reduce-motion'))?'auto':'smooth';
@@ -2733,4 +2745,3 @@ var sc=new URLSearchParams(location.search).get('scroll')||location.hash.slice(1
 <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
 </body>
 </html>
-
