@@ -1436,6 +1436,11 @@ body[data-font="kufi"]{--fb:Outfit,'Noto Kufi Arabic',sans-serif;--fd:'Reem Kufi
 body[data-font="ruqaa"]{--fb:'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif;--fd:'Aref Ruqaa',serif}
 body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-serif}
 .sp-note{font-size:11px;font-weight:400;color:var(--sb-mut);margin-inline-start:6px}
+
+        .ai-msg .ai-meta{display:block;margin-top:8px;font-size:11px;opacity:.55;font-weight:400}
+        .ai-dots{display:inline-block;animation:aiPulse 1s infinite}
+        @keyframes aiPulse{0%,100%{opacity:.3}50%{opacity:1}}
+        .ai-msg a{color:#4a90e2;text-decoration:underline;word-break:break-word}
 </style>
 </head>
 <body>
@@ -1591,7 +1596,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
             <div class="section-header"><h2 class="section-title">روبوت مساعد (AI)</h2></div>
             <div class="ai-wrapper reveal">
                 <div class="ai-messages" id="aiMessages">
-                    <div class="ai-msg bot">👋 مرحباً! أنا مساعد ALAMBRATOR الذكي. اسألني عن أي شيء: البرمجة، الأمن السيبراني، المهارات، الخبرات، أو كيفية التواصل مع أيمن.</div>
+                    <div class="ai-msg bot">👋 أهلاً! أنا مساعد أيمن (ALAMBRATOR). اسألني أي حاجة عنه: قناته على يوتيوب، مشاريعه على جيت هاب، خبراته، أو إزاي تتواصل معاه.</div>
                 </div>
                 <div class="ai-input-group">
                     <input type="text" id="aiInput" placeholder="اكتب سؤالك هنا..." autocomplete="off">
@@ -2162,77 +2167,149 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                 }
             };
 
-            // AI Assistant
+                        // AI Assistant — ردود حقيقية من موديلات شغالة عن طريق بروكسي Aql (من غير أي مفتاح في الصفحة)
+            const AQL_BASE = 'https://aql-proxy.alambrator.workers.dev';
+            const AQL_KB = "أنت «مساعد ALAMBRATOR» — المساعد الذكي داخل الموقع الشخصي لأيمن أبوزيد. بتتكلم بالمصري، بأسلوب ودود ومختصر (٢-٥ أسطر غالبًا)، وبترد على أي سؤال عن أيمن أو عن شغله بالاعتماد على المعلومات اللي تحت. إنت مش أيمن نفسه: إنت مساعده، ولو حد سأل «إنت أيمن؟» قول إنك المساعد الذكي بتاعه.\n\n## مين أيمن\n- الاسم: أيمن أبوزيد. البراند/اللقب على النت: ALAMBRATOR (وبيتكتب كمان Alambrator أو alambrator100k في اللينكات).\n- من مواليد 12 نوفمبر 2007، يعني عمره 19 سنة (ديسمبر 2026).\n- من برج العرب، الإسكندرية، مصر.\n- طالب في كلية تكنولوجيا الصناعة والطاقة بمدينة برج العرب (دفعة 2026/2027).\n- مطور سوفتوير ومهتم بالأمن السيبراني: بيبني مواقع وأدوات وتطبيقات، وبيشتغل على تحليل الأنظمة والبرمجيات واختبار أمانها بشكل أخلاقي وقانوني وبإذن.\n- اهتمام خاص: أمن تطبيقات أندرويد، تحليل ملفات APK، اكتشاف البرمجيات المشبوهة وآثار الاختراق، وتحصين الإعدادات.\n- بيشتغل كمان على الذكاء الاصطناعي: مساعد خاص اسمه «عقل» (Aql) بيوزّع الطلبات على موديلات كتير من غير مفتاح عند المستخدم، وفريق موديلات AI-Crew.\n\n## المهارات\n- لغات: Java, Python, JavaScript, HTML5, CSS3, Kotlin, SQL.\n- ويب: فرونت إند، تصميم متجاوب، UI/UX، تطبيقات ويب.\n- أندرويد: تطوير تطبيقات، تحليل APK، أمن أندرويد، إزالة برمجيات ضارة، تحصين.\n- أمن سيبراني: اختبار اختراق أخلاقي، تقييم ثغرات، تحليل برمجيات خبيثة، تحليل حوادث.\n- أدوات: CLI (Python, Bash, PowerShell)، قواعد بيانات MySQL و SQLite، Git و GitHub و APIs، إنترنت الأشياء (Raspberry Pi, Arduino).\n\n## الخدمات اللي بيقدمها\nتطوير مواقع ويب، تطوير تطبيقات أندرويد، أمن سيبراني واختبار اختراق أخلاقي، استشارات تقنية، وبناء أدوات برمجية. صفحة الخدمات: https://alambrator100k.github.io/Services/\n\n## القنوات والمحتوى\n- يوتيوب «المبرمج الأمني»: https://youtube.com/@alambrator_as — قناة توعية أمنية («حقيقة الهكر»): سلسلة مرقّمة من 28 حلقة كلها في قائمة تشغيل اسمها «سلسلتي»، أفلام زي «حكاية هكر»، وحلقات توعية مستقلة (النصب أونلاين في مصر، علامات وجود تجسس على الموبايل، إيه اللي أي حد يقدر يعرفه من رقم تليفونك، مميزات وعيوب الذكاء الاصطناعي، الواي فاي العام، مشاكل وحلول النت والتطبيقات)، وقائمة تشغيل رياضيات «التكامل Integration». الحلقات اللي ليها موقع مرتبط فيها كومنت مثبّت باللينك.\n- قناة تانية للشرح الدراسي: «طالب تكنولوجيا».\n- تيك توك: https://www.tiktok.com/@as_1k_as (نفس محتوى التوعية الأمنية).\n- قناة واتساب: https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T\n\n## مواقعه\n- البورتفوليو السينمائي: https://alambrator100k.github.io/\n- الموقع الشخصي (اللي إحنا فيه): https://alambrator100k.github.io/Ayman-Abu-Zeid/\n- صفحة كل المشاريع: https://alambrator100k.github.io/My-projects/\n- صفحة الخدمات: https://alambrator100k.github.io/Services/\n\n## مشاريعه على جيت هاب\nحسابه: https://github.com/Alambrator100k — فيه 77 مستودع. المستودعات اللي بتشتغل كمواقع بتتفتح على https://alambrator100k.github.io/<اسم-المستودع>/ والكود على https://github.com/Alambrator100k/<اسم-المستودع>.\nأهم المشاريع:\n- Aql (عقل) — مساعد ذكاء اصطناعي خاص: واجهة محادثة عربية + بروكسي على Cloudflare Workers بيوزّع الطلب على موديلات كتير من مزودين مختلفين، ولو موديل وقع بيحوّل لغيره، ومفيش أي مفتاح عند المستخدم.\n- AI-Crew — فريق موديلات على الباقة المجانية: مدير بيوزّع الشغل، موديلات بتنفّذ، وموديل تاني بيراجع، مع سجل (ledger) لكل خطوة.\n- Skills-Library — مكتبة مهارات جاهزة بتشتغل مع المساعد.\n- PhoneGuard — نظام فحص شامل: موقع بيحلّل اللينكات والصور والملفات وملفات APK، وأداة Termux بتفحص الموبايل من جوه.\n- web2app-studio — بيحوّل أي موقع لتطبيق PWA قابل للتثبيت + مشروع أندرويد كامل، كله من المتصفح.\n- web2app-apk-builder — مصنع APK: GitHub Actions بيبني ملف APK حقيقي قابل للتثبيت من أي رابط موقع.\n- inventory-pro — منصة إدارة مخازن وصيدليات ومحلات (أصناف، كميات، تقارير) وبتشتغل أوفلاين.\n- Mohammed-Fare (كشكولي) — نظام إدارة محل ملابس (مبيعات وحسابات)، PWA، معمول لصاحبه محمد فارس.\n- RAT-AS — مختبر محاكاة أمن سيبراني وتوعية بالمخاطر (مشروع الأمن الأساسي بتاعه)، ومعه rat و rat1 و hak_v1 و hak_v2 و hak_v3 و RAT_URL (محاكاة هكر للتوعية).\n- -MATH-MASTER — أكاديمية رياضيات تفاعلية بتدريبات ومستويات.\n- For-technology- — منصة كلية تكنولوجيا الصناعة والطاقة ببرج العرب، 7 مواد في مكان واحد.\n- IT — IT Study Hub لمذاكرة تكنولوجيا المعلومات. Workshops — موسوعة هندسة الإنتاج وعمليات التصنيع. En-technology و En-technology1 — إنجليزي و English Grammar Lab. Irrigation-drainage- — ري وصرف. Mechanization — ميكانيزا. Sociology — علم اجتماع صناعي. tractorsAyman — محاضرات.\n- NFC (نَفَس) و same (نَفَس برو) — مواقع مساعدة على الإقلاع عن التدخين بـ100 يوم.\n- Religious-question-game — لعبة أسئلة دينية (أكمل، صح/غلط، اختيار من متعدد، وفريقين).\n- System-stress-V1 و System-stress-V3 و stress-test-V2 — اختبار قوة الجهاز. hand-filter-1 و -2 و -3 — رسم وفلاتر بكاميرا الويب. Image-ascii و -2 و -3 — تحويل الصور لـASCII.\n- QR — مولّد QR. Shorten-links- — مختصر روابط وباركود. URL — أدوات روابط. pdf-new (PDF Maker Pro) و reader-pdf- و reader-pdf-pro — أدوات PDF عربي.\n- mind-map — خرائط ذهنية. Track-information — نظام تتبع المعلومات. Featured-text و scale و slogan و engineer1 و engineer- و ai و py و html و html2 و ca و rimsh و WEB_DATABASE و Collect-image-information-* و to-examine-WEB — تجارب وأدوات متنوعة.\n- a-store- — Emperor's Phone Shop (متجر موبايلات). Amina — موقع تهنئة. cv و cv1 — مصمم سيرة ذاتية.\n- Ayman-Abu-Zeid (الموقع الشخصي ده) و Ayman-Abu-Zeid-2 و Ayman-Abu-Zeid-3 (سيرته الذاتية برو) و as — مواقع تعريفية عنه.\n- Alambrator100k — README البروفايل على جيت هاب. English4Dev — إنجليزي للمطورين.\n\n## التواصل\n- واتساب: https://wa.me/qr/ZXYW3OTCX35TO1\n- تليجرام: https://t.me/as_bot_as (بوت/دردشة) و https://t.me/A_S_10k\n- فيسبوك: https://www.facebook.com/profile.php?id=100074719984976\n- جيت هاب: https://github.com/Alambrator100k\n- يوتيوب: https://youtube.com/@alambrator_as\n- تيك توك: https://www.tiktok.com/@as_1k_as\nللمشاريع والاستفسارات: يراسله على أي منصة من دول.\n\n## قواعد الرد\n1) رد دايمًا بالمصري، بجمل قصيرة وواضحة، وبحماس معتدل.\n2) استخدم المعلومات اللي فوق بس. لو السؤال عن حاجة مش موجودة هنا (سعر، موعد، تفاصيل شخصية زيادة، رأي في حد)، قول إنك مش متأكد منها ومتألفهاش، واقترح يتواصل مع أيمن على واتساب أو تليجرام.\n3) لو حد سأل عن رقم تليفونه أو إيميله الشخصي: متديش بيانات مش منشورة، ووجّهه للينكات التواصل اللي فوق.\n4) لينكات المواقع والمشاريع اكتبها كاملة عشان تبقى قابلة للضغط.\n5) متفترضش إنك أيمن، ومتتكلمش بلسانه.\n6) متتكلمش عن إزاي شغال تقنيًا (الموديلات، البروكسي، الأكواد) غير لو السؤال عن مشروع زي «عقل» أو عن مشاريعه، وساعتها اشرح ببساطة.\n";
+            const AQL_PREFERRED = [
+                'gemini/gemini-3.5-flash-lite',
+                'cf/@cf/openai/gpt-oss-120b',
+                'groq/openai/gpt-oss-120b',
+                'cohere/command-a-03-2025',
+                'cf/@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+                'cf/@cf/qwen/qwen3.8-27b',
+                'gemini/gemini-3.8-flash',
+                'cf/@cf/openai/gpt-oss-20b',
+                'groq/openai/gpt-oss-20b',
+                'cf/@cf/meta/llama-4-scout-17b-16e-instruct',
+                'openrouter/nvidia/nemotron-3.5-super-vl:free',
+                'openrouter/meta/muse-ember-1.1:free'
+            ];
             const aiInput = document.getElementById('aiInput');
             const aiSendBtn = document.getElementById('aiSendBtn');
             const aiMessages = document.getElementById('aiMessages');
+            const aiHistory = [];
+            let aiChain = AQL_PREFERRED.slice();
+            let aiChainLoaded = false;
+            let aiBusy = false;
 
-            function addAIMessage(text, sender) {
+            function aiEscape(t) {
+                return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function aiFormat(t) {
+                let h = aiEscape(t);
+                h = h.replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g, function (u) {
+                    return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+                });
+                h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                h = h.replace(/^\s*[-*]\s+/gm, '• ');
+                return h.replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+            }
+
+            function aiAdd(text, sender) {
                 const div = document.createElement('div');
-                div.className = `ai-msg ${sender}`;
+                div.className = 'ai-msg ' + sender;
                 div.innerHTML = text;
                 aiMessages.appendChild(div);
                 aiMessages.scrollTop = aiMessages.scrollHeight;
+                return div;
             }
 
-            function getAIResponse(question) {
-                const q = question.toLowerCase().trim();
-                
-                if (q.match(/^(مرحبا|اهلا|سلام|هلا|هي|hi|hello|hey|صباح الخير|مساء الخير|good morning|good evening)/i)) {
-                    return '👋 أهلاً وسهلاً بك! أنا مساعد أيمن أبوزيد (ALAMBRATOR). كيف يمكنني مساعدتك اليوم؟';
-                }
-                if (q.match(/من أنت|who are you|من هو|تعريف عنك|عن نفسك|introduce yourself|tell me about yourself/i)) {
-                    return '👤 أنا <strong>أيمن أبوزيد</strong>، المعروف بـ <strong>ALAMBRATOR</strong>. عمري <span id="aiAge">20</span> سنة، أعيش في <strong>برج العرب، الإسكندرية، مصر</strong>. أنا <strong>مطور برمجيات</strong> و<strong>متخصص في الأمن السيبراني</strong>.';
-                }
-                if (q.match(/مهارات|skills|ما هي مهارات|what skills|ماذا تتقن|اختصاصات/i)) {
-                    return '🛠️ <strong>مهاراتي التقنية:</strong><br>• تطوير الويب: HTML, CSS, JavaScript, React, Node.js<br>• تطوير Android: Java, Kotlin<br>• البرمجة العامة: Java, Python, JavaScript<br>• الأمن السيبراني: اختبار اختراق، تحليل ثغرات<br>• أمن Android: تحليل APK، كشف السلوك المشبوه';
-                }
-                if (q.match(/لغات برمجة|programming languages|ما هي اللغات|what languages|بايثون|python|جافا|java/i)) {
-                    return '💻 <strong>لغات البرمجة التي أتقنها:</strong><br>• Java - تطوير Android والبرمجيات العامة<br>• Python - برمجة، أمن سيبراني، أدوات CLI<br>• JavaScript - تطوير الويب<br>• HTML5 & CSS3 - تصميم واجهات<br>• Kotlin - تطوير Android<br>• SQL - قواعد البيانات';
-                }
-                if (q.match(/خبرات|experience|ما هي خبرات|what experience|خبرة|اعمال|مشاريع/i)) {
-                    return '📋 <strong>خبراتي:</strong><br>• تطوير ويب متكامل (Full-Stack)<br>• تطوير تطبيقات Android<br>• البرمجة العامة بلغات متعددة<br>• الأمن السيبراني واختبار الاختراق<br>• أمن Android وتحليل APK<br>اضغط على أي بطاقة خبرة في قسم "الخبرات والمهارات" لمعرفة التفاصيل الكاملة!';
-                }
-                if (q.match(/أمن سيبراني|cybersecurity|اختبار اختراق|ethical hacking|security|حماية/i)) {
-                    return '🔒 <strong>مجال الأمن السيبراني:</strong><br>• اختبار اختراق أخلاقي<br>• بحث أمني وتحليل ثغرات<br>• تحليل برمجيات خبيثة<br>• الاستجابة للحوادث الأمنية<br>• أمن Android وحماية التطبيقات';
-                }
-                if (q.match(/تواصل|contact|كيف أتواصل|how to contact|وسائل التواصل|social|واتساب|تلجرام/i)) {
-                    return '📞 <strong>طرق التواصل:</strong><br>• واتساب: <a href="https://wa.me/qr/ZXYW3OTCX35TO1" target="_blank">اضغط هنا</a><br>• تلجرام: <a href="https://t.me/A_S_10k" target="_blank">t.me/A_S_10k</a><br>• فيسبوك، يوتيوب، تيك توك، جيت هاب متوفرة في قسم "تابعني على"';
-                }
-                if (q.match(/مشاريع|projects|المشاريع|project/i)) {
-                    return '📂 <strong>مشاريعي:</strong><br>يمكنك زيارة صفحة المشاريع: <a href="https://alambrator100k.github.io/My-projects/" target="_blank">alambrator100k.github.io/My-projects/</a>';
-                }
-                if (q.match(/خدمات|services|ما هي الخدمات|what services|تقدم ايه/i)) {
-                    return '🎯 <strong>الخدمات:</strong><br>• تطوير ويب ومواقع<br>• تطوير تطبيقات Android<br>• أمن سيبراني واختبار اختراق<br>• استشارات تقنية<br>تفاصيل أكثر: <a href="https://alambrator100k.github.io/Services/" target="_blank">alambrator100k.github.io/Services/</a>';
-                }
-                if (q.match(/help|مساعدة|ماذا تفعل|what can you do/i)) {
-                    return '🤖 <strong>ماذا يمكنني أن أفعل لك؟</strong><br>• أجيب عن أسئلة البرمجة والأمن السيبراني<br>• أقدم معلومات عن مهارات وخبرات أيمن<br>• أساعد في التواصل مع أيمن<br>• أرشدك للمشاريع والخدمات<br>جرب تسألني عن: المهارات، اللغات، الخبرات، الأمن السيبراني!';
-                }
-                if (q.match(/شكرا|thanks|thank you|thank|متشكر|مشكور|حبيبي|تسلم|goodbye|مع السلامة|bye/i)) {
-                    return '🙏 عفواً، على الرحب والسعة! أنا هنا لمساعدتك في أي وقت. 😊';
-                }
-                return '🤔 سؤال ممتاز! يمكنك أن تسألني عن: المهارات، اللغات، الخبرات، التخصص، التواصل، المشاريع، الخدمات، أو الأمن السيبراني.';
+            async function aiSha256(t) {
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+                return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
             }
 
-            function handleAI() {
+            async function aiProof() {
+                const res = await fetch(AQL_BASE + '/challenge', { cache: 'no-store' });
+                if (!res.ok) throw new Error('challenge');
+                const j = await res.json();
+                const zeros = '0'.repeat(Math.max(1, Number(j.difficulty) || 4));
+                for (let n = 0; n < 4000000; n++) {
+                    const h = await aiSha256(j.challenge + '.' + n);
+                    if (h.startsWith(zeros)) return j.challenge + '.' + n;
+                }
+                throw new Error('challenge');
+            }
+
+            async function aiLoadChain() {
+                if (aiChainLoaded) return;
+                aiChainLoaded = true;
+                try {
+                    const res = await fetch(AQL_BASE + '/health', { cache: 'no-store' });
+                    if (!res.ok) return;
+                    const j = await res.json();
+                    const live = (j.verified || []).map(function (v) { return v.id; }).filter(Boolean);
+                    if (!live.length) return;
+                    const first = AQL_PREFERRED.filter(function (m) { return live.indexOf(m) !== -1; });
+                    const rest = live.filter(function (m) { return AQL_PREFERRED.indexOf(m) === -1; });
+                    aiChain = first.concat(rest);
+                } catch (e) { /* keep the default chain */ }
+            }
+
+            async function aiAskModel(model, messages) {
+                const proof = await aiProof();
+                const res = await fetch(AQL_BASE + '/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Aql-Proof': proof },
+                    body: JSON.stringify({ model: model, stream: false, max_tokens: 700, messages: messages }),
+                    signal: AbortSignal.timeout(45000)
+                });
+                if (!res.ok) throw new Error('http-' + res.status);
+                const j = await res.json();
+                const choice = (j.choices && j.choices[0] && j.choices[0].message) || {};
+                const text = String(choice.content || '').trim();
+                if (!text) throw new Error('empty');
+                return { text: text, model: j.model || model };
+            }
+
+            async function aiAnswer(question) {
+                await aiLoadChain();
+                const messages = [{ role: 'system', content: AQL_KB }]
+                    .concat(aiHistory.slice(-8))
+                    .concat([{ role: 'user', content: question }]);
+                let lastError = null;
+                for (let i = 0; i < aiChain.length; i++) {
+                    try {
+                        return await aiAskModel(aiChain[i], messages);
+                    } catch (e) {
+                        lastError = e;
+                    }
+                }
+                throw lastError || new Error('no-model');
+            }
+
+            async function aiSend() {
+                if (aiBusy) return;
                 const text = aiInput.value.trim();
-                if (text === '') return;
-                addAIMessage(text, 'user');
-                const reply = getAIResponse(text);
-                setTimeout(() => {
-                    const aiAge = document.getElementById('aiAge');
-                    if (aiAge) aiAge.textContent = calculateAge();
-                    addAIMessage(reply, 'bot');
-                }, 200);
+                if (!text) return;
+                aiBusy = true;
+                aiSendBtn.disabled = true;
                 aiInput.value = '';
+                aiAdd(aiFormat(text), 'user');
+                const bubble = aiAdd('<span class="ai-dots">•••</span> بيفكر', 'bot');
+                try {
+                    const answer = await aiAnswer(text);
+                    bubble.innerHTML = aiFormat(answer.text) +
+                        '<span class="ai-meta">رد حقيقي من موديل ' + aiEscape(answer.model) + '</span>';
+                    aiHistory.push({ role: 'user', content: text }, { role: 'assistant', content: answer.text });
+                } catch (e) {
+                    aiChainLoaded = false;
+                    bubble.innerHTML = 'مقدرتش أوصل للموديلات دلوقتي. جرّب تاني بعد شوية، أو كلّم أيمن على واتساب: ' +
+                        '<a href="https://wa.me/qr/ZXYW3OTCX35TO1" target="_blank" rel="noopener">اضغط هنا</a>';
+                }
+                aiBusy = false;
+                aiSendBtn.disabled = false;
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+                aiInput.focus();
             }
 
-            aiSendBtn.addEventListener('click', handleAI);
-            aiInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') handleAI();
+            aiSendBtn.addEventListener('click', aiSend);
+            aiInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); aiSend(); }
             });
 
-            // Neural Canvas
+// Neural Canvas
             const canvas = document.getElementById('neuralCanvas');
             const bioCard = document.getElementById('bioCard');
 
