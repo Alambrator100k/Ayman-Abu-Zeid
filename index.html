@@ -2253,7 +2253,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-Aql-Proof': proof },
                     body: JSON.stringify({ model: model, stream: false, max_tokens: 700, messages: messages }),
-                    signal: AbortSignal.timeout(45000)
+                    signal: AbortSignal.timeout(20000)
                 });
                 if (!res.ok) throw new Error('http-' + res.status);
                 const j = await res.json();
@@ -2263,16 +2263,30 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                 return { text: text, model: j.model || model };
             }
 
+            let aiLastGood = null;
+            const aiDead = {};
+
             async function aiAnswer(question) {
                 await aiLoadChain();
+                const now = Date.now();
+                let order = aiChain.filter(function (m) { return !(aiDead[m] && now - aiDead[m] < 90000); });
+                if (!order.length) order = aiChain.slice();
+                if (aiLastGood && order.indexOf(aiLastGood) > 0) {
+                    order = [aiLastGood].concat(order.filter(function (m) { return m !== aiLastGood; }));
+                }
                 const messages = [{ role: 'system', content: AQL_KB }]
                     .concat(aiHistory.slice(-8))
                     .concat([{ role: 'user', content: question }]);
+                const tries = Math.min(order.length, 6);
                 let lastError = null;
-                for (let i = 0; i < aiChain.length; i++) {
+                for (let i = 0; i < tries; i++) {
+                    const model = order[i];
                     try {
-                        return await aiAskModel(aiChain[i], messages);
+                        const answer = await aiAskModel(model, messages);
+                        aiLastGood = model;
+                        return answer;
                     } catch (e) {
+                        aiDead[model] = Date.now();
                         lastError = e;
                     }
                 }
