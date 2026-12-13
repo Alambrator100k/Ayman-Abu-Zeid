@@ -1460,7 +1460,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
             </div>
             <div class="bio-card" id="bioCard">
                 <canvas id="neuralCanvas" aria-hidden="true"></canvas>
-                <div class="bio-item"><i class="fas fa-calendar-alt"></i> العمر: <span class="highlight" id="ageDisplay">20</span> سنة</div>
+                <div class="bio-item"><i class="fas fa-calendar-alt"></i> العمر: <span class="highlight" id="ageDisplay">19</span> سنة</div>
                 <div class="bio-item"><i class="fas fa-map-marker-alt"></i> <span class="location-text">برج العرب، الإسكندرية</span></div>
                 <div class="bio-item"><i class="fas fa-tag"></i> <span class="alias-text">ALAMBRATOR</span></div>
                 <div class="bio-item"><i class="fas fa-briefcase"></i> <span class="field-text">Software Developer & Cybersecurity</span></div>
@@ -2220,16 +2220,72 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                 return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
             }
 
+            let aiPowWorker = null;
+
+            function aiGetPowWorker() {
+                if (aiPowWorker) return aiPowWorker;
+                if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || !URL.createObjectURL) return null;
+                try {
+                    const src = 'self.onmessage=async function(e){var d=e.data,c=d.challenge,z="";' +
+                        'for(var k=0;k<Math.max(1,d.difficulty||4);k++)z+="0";' +
+                        'var enc=new TextEncoder();' +
+                        'for(var n=0;n<(d.max||4000000);n++){' +
+                        'var h=await crypto.subtle.digest("SHA-256",enc.encode(c+"."+n));' +
+                        'var a=new Uint8Array(h),hex="";' +
+                        'for(var i=0;i<a.length;i++)hex+=(a[i]<16?"0":"")+a[i].toString(16);' +
+                        'if(hex.indexOf(z)===0){self.postMessage({nonce:String(n)});return}}' +
+                        'self.postMessage({error:"pow"});};';
+                    aiPowWorker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+                } catch (e) {
+                    aiPowWorker = null;
+                }
+                return aiPowWorker;
+            }
+
+            function aiSolveInWorker(challenge, difficulty) {
+                return new Promise(function (resolve, reject) {
+                    const w = aiGetPowWorker();
+                    if (!w) { reject(new Error('no-worker')); return; }
+                    const timer = setTimeout(function () { w.onmessage = null; reject(new Error('pow-timeout')); }, 20000);
+                    w.onmessage = function (ev) {
+                        clearTimeout(timer);
+                        w.onmessage = null;
+                        const d = ev.data || {};
+                        if (d.nonce !== undefined && d.nonce !== null) resolve(challenge + '.' + d.nonce);
+                        else reject(new Error('pow'));
+                    };
+                    w.onerror = function () { clearTimeout(timer); w.onmessage = null; reject(new Error('pow-worker')); };
+                    w.postMessage({ challenge: challenge, difficulty: difficulty, max: 4000000 });
+                });
+            }
+
+            function aiSolveOnMain(challenge, difficulty) {
+                return new Promise(function (resolve, reject) {
+                    const zeros = '0'.repeat(Math.max(1, difficulty));
+                    let n = 0;
+                    const step = async function () {
+                        const end = Math.min(n + 120, 4000000);
+                        for (; n < end; n++) {
+                            const h = await aiSha256(challenge + '.' + n);
+                            if (h.startsWith(zeros)) { resolve(challenge + '.' + n); return; }
+                        }
+                        if (n >= 4000000) { reject(new Error('pow')); return; }
+                        setTimeout(step, 0);
+                    };
+                    step();
+                });
+            }
+
             async function aiProof() {
                 const res = await fetch(AQL_BASE + '/challenge', { cache: 'no-store' });
                 if (!res.ok) throw new Error('challenge');
                 const j = await res.json();
-                const zeros = '0'.repeat(Math.max(1, Number(j.difficulty) || 4));
-                for (let n = 0; n < 4000000; n++) {
-                    const h = await aiSha256(j.challenge + '.' + n);
-                    if (h.startsWith(zeros)) return j.challenge + '.' + n;
+                const difficulty = Math.max(1, Number(j.difficulty) || 4);
+                try {
+                    return await aiSolveInWorker(j.challenge, difficulty);
+                } catch (e) {
+                    return await aiSolveOnMain(j.challenge, difficulty);
                 }
-                throw new Error('challenge');
             }
 
             async function aiLoadChain() {
@@ -2298,6 +2354,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                 const text = aiInput.value.trim();
                 if (!text) return;
                 aiBusy = true;
+                window.__aiBusy = true;
                 aiSendBtn.disabled = true;
                 aiInput.value = '';
                 aiAdd(aiFormat(text), 'user');
@@ -2313,6 +2370,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                         '<a href="https://wa.me/qr/ZXYW3OTCX35TO1" target="_blank" rel="noopener">اضغط هنا</a>';
                 }
                 aiBusy = false;
+                window.__aiBusy = false;
                 aiSendBtn.disabled = false;
                 aiMessages.scrollTop = aiMessages.scrollHeight;
                 aiInput.focus();
@@ -2346,6 +2404,7 @@ body[data-font="messiri"]{--fb:'El Messiri',sans-serif;--fd:'El Messiri',sans-se
                 let animationId = null;
 
                 function draw() {
+                    if (window.__aiBusy && animationId) { animationId = requestAnimationFrame(draw); return; }
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     particles.forEach(p => {
                         p.x += p.vx; p.y += p.vy;
@@ -2721,7 +2780,8 @@ function drawContour(t){
  ctx.stroke();
 }
 function frame(now){
- raf=0;if(!mode||!visible||mqReduce.matches||B.classList.contains('reduce-motion'))return;
+ raf=0;if(window.__aiBusy){raf=requestAnimationFrame(frame);return}
+ if(!mode||!visible||mqReduce.matches||B.classList.contains('reduce-motion'))return;
  var gap=mode==='hex'?(coarse?60:42):(coarse?90:60);
  if(now-last>=gap){var dt=(now-last)/1000;last=now;if(mode==='hex')drawHex(Math.min(dt,.2));else drawContour(now)}
  raf=requestAnimationFrame(frame);
